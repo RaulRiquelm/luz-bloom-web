@@ -27,19 +27,43 @@ Esta primera etapa se desarrolla sin CSS ni JavaScript, de acuerdo con las instr
 
 ## Estructura del proyecto
 
+El proyecto se organiza en archivos HTML y carpetas para mantener separado el contenido de la página, los componentes y los recursos gráficos.
+
 ```text
 luz-bloom-web/
 ├── index.html
 ├── README.md
-└── assets/
-    └── img/
-        ├── logo-luz-bloom.png
-        ├── icono-instagram.png
-        ├── icono-facebook.png
-        └── icono-whatsapp.png
+├── PLANIFICACION.md
+├── assets/
+│   └── img/
+│       ├── banner-principal.png
+│       ├── ceras-aromaticas-colores.png
+│       ├── ceras-aromaticas.png
+│       ├── icono-facebook.png
+│       ├── icono-instagram.png
+│       ├── icono-whatsapp.png
+│       ├── jabon-lavanda.png
+│       ├── Jabones-artesanales.png
+│       ├── jabones-rosas-clavos.png
+│       ├── logo-luz-bloom.png
+│       ├── Luz & Bloom_ Velas y Jabones Artesanales.png
+│       ├── sales-artezanales.png
+│       ├── sales-botanicas-flores.png
+│       ├── sales.-botanico-luz-dorada.png
+│       ├── vela-floral.png
+│       ├── vela-naranja-canela.png
+│       └── vela-rosa-lavanda.png
+└── components/
+    └── header.html
 ```
 
-La carpeta `assets/img/` contiene los recursos gráficos utilizados por el sitio. Si existen otras imágenes del contenido principal, también deben incluirse en esta estructura.
+### Descripción de los archivos y carpetas
+
+- **`index.html`:** contiene la estructura principal del sitio web.
+- **`components/header.html`:** contiene el archivo HTML del encabezado desarrollado para el proyecto.
+- **`assets/img/`:** almacena las imágenes utilizadas en la presentación del emprendimiento, los productos y el footer, además de los iconos de redes sociales.
+- **`PLANIFICACION.md`:** documenta la organización y planificación del trabajo del equipo.
+- **`README.md`:** presenta el proyecto, sus objetivos, tecnologías y organización general.
 
 ## Trabajo colaborativo
 
