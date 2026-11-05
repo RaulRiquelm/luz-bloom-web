@@ -29,33 +29,35 @@ Esta primera etapa se desarrolla sin CSS ni JavaScript, de acuerdo con las instr
 
 El proyecto se organiza en archivos HTML y carpetas para mantener separado el contenido de la página, los componentes y los recursos gráficos.
 
-```text
 luz-bloom-web/
-├── index.html
-├── README.md
-├── PLANIFICACION.md
+│
 ├── assets/
 │   └── img/
-│       ├── banner-principal.png
-│       ├── ceras-aromaticas-colores.png
-│       ├── ceras-aromaticas.png
+│       ├── webp/
+│       │   ├── banner-principal.webp
+│       │   ├── ceras-aromaticas-colores.webp
+│       │   ├── ceras-aromaticas.webp
+│       │   ├── jabon-lavanda.webp
+│       │   ├── jabones-artesanales.webp
+│       │   ├── jabones-rosas-clavos.webp
+│       │   ├── logo-luz-bloom.webp
+│       │   ├── sales-artesanales.webp
+│       │   ├── sales-botanicas-flores.webp
+│       │   ├── sales-botanicas-luz-dorada.webp
+│       │   ├── vela-floral.webp
+│       │   ├── vela-naranja-canela.webp
+│       │   └── vela-rosa-lavanda.webp
+│       │
 │       ├── icono-facebook.png
 │       ├── icono-instagram.png
-│       ├── icono-whatsapp.png
-│       ├── jabon-lavanda.png
-│       ├── Jabones-artesanales.png
-│       ├── jabones-rosas-clavos.png
-│       ├── logo-luz-bloom.png
-│       ├── Luz & Bloom_ Velas y Jabones Artesanales.png
-│       ├── sales-artezanales.png
-│       ├── sales-botanicas-flores.png
-│       ├── sales.-botanico-luz-dorada.png
-│       ├── vela-floral.png
-│       ├── vela-naranja-canela.png
-│       └── vela-rosa-lavanda.png
-└── components/
-    └── header.html
-```
+│       └── icono-whatsapp.png
+│
+├── components/
+│   └── header.html
+│
+├── index.html
+├── PLANIFICACION.md
+└── README.md
 
 ### Descripción de los archivos y carpetas
 
