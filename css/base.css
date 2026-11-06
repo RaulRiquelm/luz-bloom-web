@@ -22,9 +22,8 @@
   --color-acento-natural: var(--color-salvia);
 
   /* Tipografía */
-  --font-principal: Arial, Helvetica, sans-serif;
-  --font-titulos: Georgia, "Times New Roman", serif;
-
+  --font-principal: "Lato", sans-serif;
+  --font-titulos: "Playfair Display", serif;
   /* Tamaños de texto */
   --font-size-base: 16px;
   --font-size-small: 0.875rem;
@@ -92,6 +91,7 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-titulos);
   color: var(--color-cacao);
   line-height: 1.2;
 }
