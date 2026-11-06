@@ -32,28 +32,25 @@ El proyecto se organiza en archivos HTML y carpetas para mantener separado el co
 luz-bloom-web/
 │
 ├── assets/
-│   └── img/
-│       ├── webp/
-│       │   ├── banner-principal.webp
-│       │   ├── ceras-aromaticas-colores.webp
-│       │   ├── ceras-aromaticas.webp
-│       │   ├── jabon-lavanda.webp
-│       │   ├── jabones-artesanales.webp
-│       │   ├── jabones-rosas-clavos.webp
-│       │   ├── logo-luz-bloom.webp
-│       │   ├── sales-artesanales.webp
-│       │   ├── sales-botanicas-flores.webp
-│       │   ├── sales-botanicas-luz-dorada.webp
-│       │   ├── vela-floral.webp
-│       │   ├── vela-naranja-canela.webp
-│       │   └── vela-rosa-lavanda.webp
-│       │
-│       ├── icono-facebook.png
-│       ├── icono-instagram.png
-│       └── icono-whatsapp.png
-│
-├── components/
-│   └── header.html
+│ └── img/
+│ ├── webp/
+│ │ ├── banner-principal.webp
+│ │ ├── ceras-aromaticas-colores.webp
+│ │ ├── ceras-aromaticas.webp
+│ │ ├── jabon-lavanda.webp
+│ │ ├── jabones-artesanales.webp
+│ │ ├── jabones-rosas-clavos.webp
+│ │ ├── logo-luz-bloom.webp
+│ │ ├── sales-artesanales.webp
+│ │ ├── sales-botanicas-flores.webp
+│ │ ├── sales-botanicas-luz-dorada.webp
+│ │ ├── vela-floral.webp
+│ │ ├── vela-naranja-canela.webp
+│ │ └── vela-rosa-lavanda.webp
+│ │
+│ ├── icono-facebook.png
+│ ├── icono-instagram.png
+│ └── icono-whatsapp.png
 │
 ├── index.html
 ├── PLANIFICACION.md
@@ -62,7 +59,6 @@ luz-bloom-web/
 ### Descripción de los archivos y carpetas
 
 - **`index.html`:** contiene la estructura principal del sitio web.
-- **`components/header.html`:** contiene el archivo HTML del encabezado desarrollado para el proyecto.
 - **`assets/img/`:** almacena las imágenes utilizadas en la presentación del emprendimiento, los productos y el footer, además de los iconos de redes sociales.
 - **`PLANIFICACION.md`:** documenta la organización y planificación del trabajo del equipo.
 - **`README.md`:** presenta el proyecto, sus objetivos, tecnologías y organización general.
