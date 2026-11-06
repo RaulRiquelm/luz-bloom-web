@@ -1,0 +1,103 @@
+/* ========================================
+   LUZ & BLOOM - ESTILOS BASE
+   Evaluación 2 - Diseño Web
+======================================== */
+
+/* 1. Variables de identidad visual */
+:root {
+  /* Paleta de colores */
+  --color-crema: #f7efe4;
+  --color-arena: #e8d9c3;
+  --color-caramelo: #c08a4b;
+  --color-marron: #7a4b2e;
+  --color-cacao: #4a2c1a;
+  --color-salvia: #6b7345;
+
+  /* Colores de uso general */
+  --color-fondo: var(--color-crema);
+  --color-superficie: var(--color-arena);
+  --color-texto: var(--color-cacao);
+  --color-texto-secundario: var(--color-marron);
+  --color-acento: var(--color-caramelo);
+  --color-acento-natural: var(--color-salvia);
+
+  /* Tipografía */
+  --font-principal: Arial, Helvetica, sans-serif;
+  --font-titulos: Georgia, "Times New Roman", serif;
+
+  /* Tamaños de texto */
+  --font-size-base: 16px;
+  --font-size-small: 0.875rem;
+  --font-size-large: 1.125rem;
+
+  /* Espaciados */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Bordes */
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+
+  /* Sombras */
+  --shadow-card: 0 4px 12px rgba(74, 44, 26, 0.1);
+}
+
+/* 2. Restablecimiento general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. Configuración del documento */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-principal);
+  font-size: var(--font-size-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* 4. Elementos generales */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 5. Encabezados */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-cacao);
+  line-height: 1.2;
+}
+
+/* 6. Contenedor general */
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
