@@ -1,0 +1,230 @@
+
+/* =========================================
+   LUZ & BLOOM
+   Header y navegación principal
+   ========================================= */
+
+body > header {
+  background-color: #F7EFE4;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid #E8D9C3;
+  box-shadow: 0 3px 18px rgba(74, 44, 26, 0.06);
+}
+
+/* Logotipo */
+
+body > header > img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+body > header > img:hover {
+  transform: scale(1.05);
+}
+
+/* Menú de navegación */
+
+body > header nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body > header nav li {
+  list-style: none;
+}
+
+body > header nav a {
+  position: relative;
+  display: inline-block;
+  padding: 10px 0;
+  color: #4A2C1A;
+  font-family: "Lato", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Línea animada bajo cada enlace */
+
+body > header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background-color: #C08A4B;
+  transition: width 0.3s ease;
+}
+
+body > header nav a:hover {
+  color: #6B7345;
+}
+
+body > header nav a:hover::after,
+body > header nav a:focus-visible::after {
+  width: 100%;
+}
+
+/* Botón WhatsApp */
+
+body > header nav li:last-child a {
+  padding: 13px 22px;
+  background-color: #6B7345;
+  color: #F7EFE4;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(74, 44, 26, 0.12);
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body > header nav li:last-child a::after {
+  display: none;
+}
+
+body > header nav li:last-child a:hover {
+  background-color: #555D36;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(74, 44, 26, 0.18);
+}
+
+/* Accesibilidad */
+
+body > header nav a:focus-visible {
+  outline: 2px solid #6B7345;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Tablets */
+
+@media (max-width: 1050px) {
+  body > header {
+    flex-direction: column;
+    padding: 20px 4%;
+  }
+
+  body > header > img {
+    width: 105px;
+    height: 105px;
+  }
+
+  body > header nav ul {
+    justify-content: center;
+    gap: 10px 18px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+  body > header {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  body > header > img {
+    width: 90px;
+    height: 90px;
+  }
+
+  body > header nav {
+    width: 100%;
+  }
+
+  body > header nav ul {
+    justify-content: center;
+    gap: 6px 15px;
+  }
+
+  body > header nav a {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+
+  body > header nav li:last-child a {
+    padding: 11px 18px;
+  }
+}
+
+/* Menos movimiento si el usuario lo solicita */
+
+@media (prefers-reduced-motion: reduce) {
+  body > header *,
+  body > header *::after {
+    transition: none !important;
+  }
+}
+
+/* Efecto premium para el botón WhatsApp */
+
+body > header nav li:last-child a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body > header nav li:last-child a:hover {
+  background-color: #555D36;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(74, 44, 26, 0.22);
+}
+
+body > header nav li:last-child a:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(74, 44, 26, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > header nav li:last-child a {
+    transition: none;
+  }
+}
+
+/* Ajuste final para celulares */
+
+@media (max-width: 600px) {
+  body > header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  body > header > img {
+    width: 76px;
+    height: 76px;
+  }
+
+  body > header nav ul {
+    gap: 4px 12px;
+  }
+
+  body > header nav a {
+    font-size: 13px;
+    padding: 6px 0;
+  }
+
+  body > header nav li:last-child a {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
