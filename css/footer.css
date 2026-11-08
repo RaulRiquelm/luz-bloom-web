@@ -1,0 +1,88 @@
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  background-color: var(--color-marron);
+  color: var(--color-crema);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+footer h2 {
+  color: var(--color-arena);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+footer p {
+  margin-bottom: var(--spacing-xs);
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer li {
+  margin-bottom: var(--spacing-xs);
+}
+
+footer address {
+  font-style: normal;
+}
+
+footer small {
+  font-size: var(--font-size-small);
+}
+
+/* base.css quita el subrayado de los enlaces; aquí se recupera */
+footer a {
+  color: var(--color-arena);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer a:hover {
+  color: var(--color-crema);
+}
+
+/* El foco de base.css es salvia y no se ve sobre marrón */
+footer :focus-visible {
+  outline-color: var(--color-arena);
+}
+
+/* Logo */
+.logo-footer {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Redes sociales: fila horizontal con fondo claro para los íconos */
+.redes ul {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.redes img {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background-color: var(--color-crema);
+  border-radius: 50%;
+}
+
+/* Cierre: ocupa todo el ancho, centrado */
+footer > p {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+footer > p:first-of-type {
+  border-top: 1px solid var(--color-caramelo);
+  padding-top: var(--spacing-md);
+}
