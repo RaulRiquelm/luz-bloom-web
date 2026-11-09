@@ -2,25 +2,29 @@
 /* =========================================
    LUZ & BLOOM
    Header y navegación principal
+   Versión optimizada
    ========================================= */
+
+/* Encabezado principal */
 
 body > header {
   background-color: #F7EFE4;
-  padding: 18px 5%;
+  padding: 10px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   border-bottom: 1px solid #E8D9C3;
   box-shadow: 0 3px 18px rgba(74, 44, 26, 0.06);
 }
 
-/* Logotipo */
+/* Logotipo circular */
 
 body > header > img {
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 50%;
   flex-shrink: 0;
   transition: transform 0.35s ease;
 }
@@ -29,14 +33,18 @@ body > header > img:hover {
   transform: scale(1.05);
 }
 
-/* Menú de navegación */
+/* Navegación */
+
+body > header nav {
+  min-width: 0;
+}
 
 body > header nav ul {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 12px 22px;
+  gap: 10px 20px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -46,10 +54,12 @@ body > header nav li {
   list-style: none;
 }
 
+/* Enlaces */
+
 body > header nav a {
   position: relative;
   display: inline-block;
-  padding: 10px 0;
+  padding: 8px 0;
   color: #4A2C1A;
   font-family: "Lato", sans-serif;
   font-size: 15px;
@@ -58,13 +68,13 @@ body > header nav a {
   transition: color 0.3s ease;
 }
 
-/* Línea animada bajo cada enlace */
+/* Línea animada */
 
 body > header nav a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 4px;
+  bottom: 3px;
   width: 0;
   height: 2px;
   background-color: #C08A4B;
@@ -83,11 +93,13 @@ body > header nav a:focus-visible::after {
 /* Botón WhatsApp */
 
 body > header nav li:last-child a {
-  padding: 13px 22px;
+  padding: 11px 20px;
   background-color: #6B7345;
   color: #F7EFE4;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(74, 44, 26, 0.12);
+  white-space: nowrap;
+
   transition:
     background-color 0.3s ease,
     transform 0.3s ease,
@@ -105,6 +117,10 @@ body > header nav li:last-child a:hover {
   box-shadow: 0 7px 16px rgba(74, 44, 26, 0.18);
 }
 
+body > header nav li:last-child a:active {
+  transform: translateY(0);
+}
+
 /* Accesibilidad */
 
 body > header nav a:focus-visible {
@@ -117,32 +133,36 @@ body > header nav a:focus-visible {
 
 @media (max-width: 1050px) {
   body > header {
-    flex-direction: column;
-    padding: 20px 4%;
-  }
-
-  body > header > img {
-    width: 105px;
-    height: 105px;
-  }
-
-  body > header nav ul {
-    justify-content: center;
-    gap: 10px 18px;
-  }
-}
-
-/* Celulares */
-
-@media (max-width: 600px) {
-  body > header {
-    padding: 15px;
+    padding: 10px 4%;
     gap: 15px;
   }
 
   body > header > img {
-    width: 90px;
-    height: 90px;
+    width: 85px;
+    height: 85px;
+  }
+
+  body > header nav ul {
+    gap: 8px 14px;
+  }
+
+  body > header nav a {
+    font-size: 14px;
+  }
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 760px) {
+  body > header {
+    flex-direction: column;
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  body > header > img {
+    width: 80px;
+    height: 80px;
   }
 
   body > header nav {
@@ -151,71 +171,25 @@ body > header nav a:focus-visible {
 
   body > header nav ul {
     justify-content: center;
-    gap: 6px 15px;
-  }
-
-  body > header nav a {
-    font-size: 14px;
-    padding: 8px 0;
-  }
-
-  body > header nav li:last-child a {
-    padding: 11px 18px;
+    gap: 6px 14px;
   }
 }
 
-/* Menos movimiento si el usuario lo solicita */
-
-@media (prefers-reduced-motion: reduce) {
-  body > header *,
-  body > header *::after {
-    transition: none !important;
-  }
-}
-
-/* Efecto premium para el botón WhatsApp */
-
-body > header nav li:last-child a {
-  position: relative;
-  overflow: hidden;
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-body > header nav li:last-child a:hover {
-  background-color: #555D36;
-  transform: translateY(-3px);
-  box-shadow: 0 9px 20px rgba(74, 44, 26, 0.22);
-}
-
-body > header nav li:last-child a:active {
-  transform: translateY(0);
-  box-shadow: 0 3px 8px rgba(74, 44, 26, 0.12);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body > header nav li:last-child a {
-    transition: none;
-  }
-}
-
-/* Ajuste final para celulares */
+/* Celulares */
 
 @media (max-width: 600px) {
   body > header {
-    padding: 12px 14px;
-    gap: 10px;
+    padding: 10px 14px;
+    gap: 8px;
   }
 
   body > header > img {
-    width: 76px;
-    height: 76px;
+    width: 70px;
+    height: 70px;
   }
 
   body > header nav ul {
-    gap: 4px 12px;
+    gap: 5px 12px;
   }
 
   body > header nav a {
@@ -226,5 +200,14 @@ body > header nav li:last-child a:active {
   body > header nav li:last-child a {
     padding: 9px 14px;
     font-size: 13px;
+  }
+}
+
+/* Reducir movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  body > header *,
+  body > header *::after {
+    transition: none !important;
   }
 }
