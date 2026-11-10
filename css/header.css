@@ -1,0 +1,213 @@
+
+/* =========================================
+   LUZ & BLOOM
+   Header y navegación principal
+   Versión optimizada
+   ========================================= */
+
+/* Encabezado principal */
+
+body > header {
+  background-color: #F7EFE4;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #E8D9C3;
+  box-shadow: 0 3px 18px rgba(74, 44, 26, 0.06);
+}
+
+/* Logotipo circular */
+
+body > header > img {
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+body > header > img:hover {
+  transform: scale(1.05);
+}
+
+/* Navegación */
+
+body > header nav {
+  min-width: 0;
+}
+
+body > header nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body > header nav li {
+  list-style: none;
+}
+
+/* Enlaces */
+
+body > header nav a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  color: #4A2C1A;
+  font-family: "Lato", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Línea animada */
+
+body > header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 0;
+  height: 2px;
+  background-color: #C08A4B;
+  transition: width 0.3s ease;
+}
+
+body > header nav a:hover {
+  color: #6B7345;
+}
+
+body > header nav a:hover::after,
+body > header nav a:focus-visible::after {
+  width: 100%;
+}
+
+/* Botón WhatsApp */
+
+body > header nav li:last-child a {
+  padding: 11px 20px;
+  background-color: #6B7345;
+  color: #F7EFE4;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(74, 44, 26, 0.12);
+  white-space: nowrap;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body > header nav li:last-child a::after {
+  display: none;
+}
+
+body > header nav li:last-child a:hover {
+  background-color: #555D36;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(74, 44, 26, 0.18);
+}
+
+body > header nav li:last-child a:active {
+  transform: translateY(0);
+}
+
+/* Accesibilidad */
+
+body > header nav a:focus-visible {
+  outline: 2px solid #6B7345;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Tablets */
+
+@media (max-width: 1050px) {
+  body > header {
+    padding: 10px 4%;
+    gap: 15px;
+  }
+
+  body > header > img {
+    width: 85px;
+    height: 85px;
+  }
+
+  body > header nav ul {
+    gap: 8px 14px;
+  }
+
+  body > header nav a {
+    font-size: 14px;
+  }
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 760px) {
+  body > header {
+    flex-direction: column;
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  body > header > img {
+    width: 80px;
+    height: 80px;
+  }
+
+  body > header nav {
+    width: 100%;
+  }
+
+  body > header nav ul {
+    justify-content: center;
+    gap: 6px 14px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+  body > header {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  body > header > img {
+    width: 70px;
+    height: 70px;
+  }
+
+  body > header nav ul {
+    gap: 5px 12px;
+  }
+
+  body > header nav a {
+    font-size: 13px;
+    padding: 6px 0;
+  }
+
+  body > header nav li:last-child a {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Reducir movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  body > header *,
+  body > header *::after {
+    transition: none !important;
+  }
+}
