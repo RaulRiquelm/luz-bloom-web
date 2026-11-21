@@ -17,36 +17,60 @@
     />
   </head>
   <body>
-    <header>
-      <!-- Logotipo del emprendimiento -->
+
+<header class="site-header">
+  <div class="header-container">
+
+    <!-- Identidad de Luz & Bloom -->
+    <a class="header-brand" href="#inicio" aria-label="Luz & Bloom, ir al inicio">
       <img
         src="assets/img/webp/logo-luz-bloom.webp"
-        alt="Logotipo de Luz &amp; Bloom"
-        width="200"
-        height="200"
+        alt="Logotipo de Luz & Bloom"
+        width="95"
+        height="95"
       />
+    </a>
 
-      <!-- Menú de navegación principal -->
-      <nav aria-label="Menú principal">
-        <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#nosotros">Quiénes somos</a></li>
-          <li><a href="#mision">Misión</a></li>
-          <li><a href="#vision">Visión</a></li>
-          <li><a href="#productos">Productos</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-          <li>
-            <a
-              href="https://wa.me/56930549400"
-              target="_blank"
-              rel="noopener noreferrer"
-              >WhatsApp</a
-            >
-          </li>
-        </ul>
-      </nav>
-    </header>
+    <!-- Botón hamburguesa para móviles -->
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-controls="menu-principal"
+      aria-expanded="false"
+    >
+      <span class="menu-toggle-line"></span>
+      <span class="menu-toggle-line"></span>
+      <span class="menu-toggle-line"></span>
+    </button>
 
+    <!-- Navegación principal -->
+    <nav
+      class="header-nav"
+      id="menu-principal"
+      aria-label="Menú principal"
+    >
+      <ul class="header-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#mision">Misión</a></li>
+        <li><a href="#vision">Visión</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li>
+          <a
+            class="header-whatsapp"
+            href="https://wa.me/56930549400"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
     <!--contenido principal-->
     <main id="inicio">
       <!--Banner principal-->
@@ -610,5 +634,6 @@
       </p>
       <p><a href="#inicio">Volver arriba</a></p>
     </footer>
+ <script src="js/header.js" defer></script>
   </body>
 </html>
