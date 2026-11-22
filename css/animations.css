@@ -1,0 +1,172 @@
+/* ANIMACIONES REUTILIZABLES */
+
+/* Aparición suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Aparición desde abajo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aparición desde arriba */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Escalado suave */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* APLICACIÓN DE ANIMACIONES */
+
+/* Banner principal */
+.hero {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Títulos de secciones */
+.categories,
+.products,
+.about,
+.mission,
+.vision,
+.contact {
+  animation: fadeInUp 0.7s ease-out;
+}
+
+/* Tarjetas */
+.category-card,
+.product-card,
+.mission-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* SCROLL REVEAL - BASE REUTILIZABLE */
+
+.reveal,
+.reveal-image {
+  opacity: 0;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+/* Entrada desde la izquierda */
+.reveal-left {
+  transform: translateX(-45px);
+}
+
+/* Entrada desde abajo */
+.reveal-up {
+  transform: translateY(30px);
+}
+
+/* Entrada sin desplazamiento */
+.reveal-fade {
+  transform: none;
+}
+
+/* Entrada de imágenes */
+.reveal-image {
+  transform: scale(0.96);
+  transition:
+    opacity 0.8s ease,
+    transform 1s ease;
+}
+
+/* Estado visible */
+.reveal.is-visible,
+.reveal-image.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-image {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* DELAYS REUTILIZABLES */
+
+.reveal-delay-1.is-visible {
+  transition-delay: 100ms;
+}
+
+.reveal-delay-2.is-visible {
+  transition-delay: 200ms;
+}
+
+.reveal-delay-3.is-visible {
+  transition-delay: 300ms;
+}
+
+.reveal-delay-4.is-visible {
+  transition-delay: 400ms;
+}
+
+.reveal-delay-5.is-visible {
+  transition-delay: 500ms;
+}
+
+/* REVEAL DE IMÁGENES */
+
+.reveal-image {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.8s ease,
+    transform 1s ease;
+}
+
+.reveal-image.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
