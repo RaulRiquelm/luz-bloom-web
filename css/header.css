@@ -1,212 +1,314 @@
 /* =========================================
    LUZ & BLOOM
    Header y navegación principal
-   Versión optimizada
    ========================================= */
 
-/* Encabezado principal */
+.site-header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  background: #f7efe4;
+  border-bottom: 1px solid #e8d9c3;
+  box-shadow: 0 4px 18px rgba(74, 44, 26, 0.06);
+  font-family: "Lato", sans-serif;
+}
 
-#app-header > header {
-  background-color: #f7efe4;
+.site-header *,
+.site-header *::before,
+.site-header *::after {
+  box-sizing: border-box;
+}
+
+/* Contenedor principal */
+
+.header-container {
+  max-width: 1440px;
+  margin: 0 auto;
   padding: 10px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid #e8d9c3;
-  box-shadow: 0 3px 18px rgba(74, 44, 26, 0.06);
+  gap: 28px;
 }
 
-/* Logotipo circular */
+/* Logo */
 
-#app-header > header > img {
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.header-brand img {
+  display: block;
   width: 95px;
   height: 95px;
   object-fit: cover;
   border-radius: 50%;
-  flex-shrink: 0;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s ease;
 }
 
-#app-header > header > img:hover {
+.header-brand:hover img {
   transform: scale(1.05);
 }
 
-/* Navegación */
+/* Navegación escritorio */
 
-#app-header > header nav {
+.header-nav {
   min-width: 0;
 }
 
-#app-header > header nav ul {
+.header-menu {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 10px 20px;
-  list-style: none;
-  padding: 0;
   margin: 0;
-}
-
-#app-header > header nav li {
+  padding: 0;
   list-style: none;
 }
 
-/* Enlaces */
+.header-menu li {
+  list-style: none;
+}
 
-#app-header > header nav a {
+.header-menu a {
   position: relative;
   display: inline-block;
-  padding: 8px 0;
+  padding: 10px 0;
   color: #4a2c1a;
-  font-family: "Lato", sans-serif;
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.4;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
-/* Línea animada */
+/* Subrayado animado */
 
-#app-header > header nav a::after {
+.header-menu a:not(.header-whatsapp)::after {
   content: "";
   position: absolute;
+  bottom: 4px;
   left: 0;
-  bottom: 3px;
   width: 0;
   height: 2px;
-  background-color: #c08a4b;
-  transition: width 0.3s ease;
+  background: #c08a4b;
+  transition: width 0.25s ease;
 }
 
-#app-header > header nav a:hover {
+.header-menu a:hover,
+.header-menu a:focus-visible {
   color: #6b7345;
 }
 
-#app-header > header nav a:hover::after,
-#app-header > header nav a:focus-visible::after {
+.header-menu a:not(.header-whatsapp):hover::after,
+.header-menu a:not(.header-whatsapp):focus-visible::after {
   width: 100%;
 }
 
-/* Botón WhatsApp */
+/* WhatsApp */
 
-#app-header > header nav li:last-child a {
-  padding: 11px 20px;
-  background-color: #6b7345;
-  color: #f7efe4;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(74, 44, 26, 0.12);
+.header-menu a.header-whatsapp {
+  padding: 12px 20px;
+  background: #6b7345;
+  color: #ffffff;
+  border-radius: 10px;
   white-space: nowrap;
-
+  box-shadow: 0 4px 12px rgba(74, 44, 26, 0.12);
   transition:
-    background-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-#app-header > header nav li:last-child a::after {
-  display: none;
-}
-
-#app-header > header nav li:last-child a:hover {
-  background-color: #555d36;
+.header-menu a.header-whatsapp:hover {
+  background: #555d36;
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 7px 16px rgba(74, 44, 26, 0.18);
 }
 
-#app-header > header nav li:last-child a:active {
-  transform: translateY(0);
-}
-
 /* Accesibilidad */
 
-#app-header > header nav a:focus-visible {
-  outline: 2px solid #6b7345;
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 3px solid #c08a4b;
   outline-offset: 4px;
-  border-radius: 3px;
 }
 
-/* Tablets */
+/* Hamburguesa oculta en escritorio */
+
+.menu-toggle {
+  display: none;
+}
+
+/* =========================================
+   TABLETS
+   ========================================= */
 
 @media (max-width: 1050px) {
-  #app-header > header {
+  .header-container {
     padding: 10px 4%;
-    gap: 15px;
+    gap: 16px;
   }
 
-  #app-header > header > img {
-    width: 85px;
-    height: 85px;
-  }
-
-  #app-header > header nav ul {
-    gap: 8px 14px;
-  }
-
-  #app-header > header nav a {
-    font-size: 14px;
-  }
-}
-
-/* Pantallas pequeñas */
-
-@media (max-width: 760px) {
-  #app-header > header {
-    flex-direction: column;
-    padding: 12px 4%;
-    gap: 10px;
-  }
-
-  #app-header > header > img {
+  .header-brand img {
     width: 80px;
     height: 80px;
   }
 
-  #app-header > header nav {
-    width: 100%;
+  .header-menu {
+    gap: 8px 14px;
   }
 
-  #app-header > header nav ul {
-    justify-content: center;
-    gap: 6px 14px;
+  .header-menu a {
+    font-size: 14px;
   }
 }
 
-/* Celulares */
+/* =========================================
+   MÓVILES
+   ========================================= */
 
-@media (max-width: 600px) {
-  #app-header > header {
-    padding: 10px 14px;
-    gap: 8px;
+@media (max-width: 900px) {
+  .header-container {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 10px 5%;
   }
 
-  #app-header > header > img {
-    width: 70px;
-    height: 70px;
+  .header-brand img {
+    width: 74px;
+    height: 74px;
   }
 
-  #app-header > header nav ul {
-    gap: 5px 12px;
+  /* Botón hamburguesa */
+
+  .menu-toggle {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    margin-left: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    background: transparent;
+    border: 1px solid #e8d9c3;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.25s ease;
   }
 
-  #app-header > header nav a {
-    font-size: 13px;
-    padding: 6px 0;
+  .menu-toggle:hover {
+    background: #eee2d3;
   }
 
-  #app-header > header nav li:last-child a {
-    padding: 9px 14px;
-    font-size: 13px;
+  .menu-toggle-line {
+    display: block;
+    width: 23px;
+    height: 2px;
+    border-radius: 2px;
+    background: #4a2c1a;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  /* Menú desplegable */
+
+  .header-nav {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .site-header.js-enabled .header-nav {
+    display: none;
+    margin-top: 0;
+  }
+
+  .site-header.js-enabled .header-nav.is-open {
+    display: block;
+    margin-top: 12px;
+    animation: menu-entrada 0.25s ease-out;
+  }
+
+  .header-menu {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px;
+    background: #fffaf3;
+    border: 1px solid #e8d9c3;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(74, 44, 26, 0.08);
+  }
+
+  .header-menu li {
+    width: 100%;
+  }
+
+  .header-menu a {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+
+  .header-menu a:not(.header-whatsapp):hover {
+    background: #f7efe4;
+  }
+
+  .header-menu a:not(.header-whatsapp)::after {
+    display: none;
+  }
+
+  .header-menu a.header-whatsapp {
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  /* Hamburguesa a X */
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* Animación del menú */
+
+@keyframes menu-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 /* Reducir movimiento */
 
 @media (prefers-reduced-motion: reduce) {
-  #app-header > header *,
-  #app-header > header *::after {
+  .site-header *,
+  .site-header *::before,
+  .site-header *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
