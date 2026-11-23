@@ -33,6 +33,7 @@ async function inicializarSitio() {
   ]);
 
   inicializarScrollReveal();
+  inicializarValidacionFormulario();
 
   console.log("Luz & Bloom: componentes cargados correctamente");
 }
@@ -95,5 +96,129 @@ function inicializarScrollReveal() {
 
   elementos.forEach((elemento) => {
     observer.observe(elemento);
+  });
+}
+function inicializarValidacionFormulario() {
+  const formulario = document.querySelector("#Formulario-contacto");
+
+  if (!formulario) return;
+
+  const nombre = formulario.querySelector("#nombre");
+  const mensaje = formulario.querySelector("#mensaje");
+
+  const nombreError = formulario.querySelector("#nombre-error");
+  const mensajeError = formulario.querySelector("#mensaje-error");
+
+  // Mostrar error en un campo
+  // Mostrar error en un campo
+  function mostrarError(campo, contenedorError, texto) {
+    campo.classList.remove("input-valid");
+    campo.classList.add("input-error");
+
+    contenedorError.textContent = texto;
+  }
+
+  // Marcar campo como válido
+  function marcarValido(campo, contenedorError) {
+    campo.classList.remove("input-error");
+    campo.classList.add("input-valid");
+
+    contenedorError.textContent = "";
+  }
+
+  // Limpiar completamente el estado del campo
+  function limpiarError(campo, contenedorError) {
+    campo.classList.remove("input-error", "input-valid");
+
+    contenedorError.textContent = "";
+  }
+
+  // Validar nombre
+  function validarNombre() {
+    const valor = nombre.value.trim();
+
+    if (valor === "") {
+      mostrarError(nombre, nombreError, "Debes ingresar tu nombre.");
+      return false;
+    }
+
+    if (valor.length < 3) {
+      mostrarError(
+        nombre,
+        nombreError,
+        "Ingresa un nombre válido (mínimo 3 caracteres).",
+      );
+      return false;
+    }
+
+    limpiarError(nombre, nombreError);
+    return true;
+  }
+
+  // Validar mensaje
+  function validarMensaje() {
+    const valor = mensaje.value.trim();
+
+    if (valor === "") {
+      mostrarError(mensaje, mensajeError, "Debes ingresar tu consulta.");
+      return false;
+    }
+
+    if (valor.length < 10) {
+      mostrarError(
+        mensaje,
+        mensajeError,
+        "Tu consulta debe tener al menos 10 caracteres.",
+      );
+      return false;
+    }
+
+    limpiarError(mensaje, mensajeError);
+    return true;
+  }
+
+  // Validar mientras el usuario escribe
+  nombre.addEventListener("input", validarNombre);
+  mensaje.addEventListener("input", validarMensaje);
+
+  // Validar formulario al intentar enviarlo
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const nombreValido = validarNombre();
+    const mensajeValido = validarMensaje();
+
+    if (!nombreValido || !mensajeValido) {
+      return;
+    }
+
+    // Construir mensaje de WhatsApp
+    const mensajeWhatsApp = `Hola, soy ${nombre.value.trim()}.
+
+Me gustaría realizar una consulta a Luz & Bloom.
+
+Mi consulta es:
+${mensaje.value.trim()}
+
+¡Muchas gracias!`;
+
+    // Número de WhatsApp del negocio
+    const numeroWhatsApp = "56930549400";
+
+    // Codificar mensaje
+    const mensajeCodificado = encodeURIComponent(mensajeWhatsApp);
+
+    // Crear URL de WhatsApp
+    const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
+
+    // Abrir WhatsApp
+    window.open(urlWhatsApp, "_blank");
+
+    // Limpiar formulario
+    formulario.reset();
+
+    // Limpiar estados visuales
+    limpiarError(nombre, nombreError);
+    limpiarError(mensaje, mensajeError);
   });
 }

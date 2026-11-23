@@ -1124,3 +1124,53 @@
     font-size: 0.7rem;
   }
 }
+
+/* ==============================
+   VALIDACIÓN DEL FORMULARIO
+============================== */
+
+/* Mensajes de error */
+.contact__error {
+  display: block;
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  min-height: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Transiciones de los campos */
+.contact__field input,
+.contact__field textarea {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Campo con error */
+.contact__field input.input-error,
+.contact__field textarea.input-error {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08);
+}
+
+/* Campo válido */
+.contact__field input.input-valid,
+.contact__field textarea.input-valid {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.08);
+}
+
+/* Ajuste de los mensajes visibles */
+.contact__error:not(:empty) {
+  margin-bottom: 5px;
+}
+
+/* Accesibilidad: reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .contact__error,
+  .contact__field input,
+  .contact__field textarea {
+    transition: none;
+  }
+}

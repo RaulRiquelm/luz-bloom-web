@@ -486,8 +486,15 @@
             name="nombre"
             autocomplete="name"
             placeholder="Escribe tu nombre"
+            minlength="3"
+            max="50"
             required
           />
+          <span
+            class="contact__error"
+            id="nombre-error"
+            aria-live="polite"
+          ></span>
         </div>
 
         <div class="contact__field">
@@ -497,8 +504,15 @@
             id="mensaje"
             rows="5"
             placeholder="¿En qué podemos ayudarte?"
+            minlength="10"
+            maxlength="500"
             required
           ></textarea>
+          <span
+            class="contact__error"
+            id="mensaje-error"
+            aria-live="polite"
+          ></span>
         </div>
 
         <button type="submit" class="contact__submit">
