@@ -57,54 +57,11 @@ document.addEventListener("click", function (event) {
   });
 });
 
-/*  NAVEGACIÓN ENTRE VISTAS */
-
-/* function navegarVista(idVista) {
-  const vistas = document.querySelectorAll(".view");
-  const vistaDestino = document.getElementById(idVista);
-
-  if (!vistaDestino) {
-    console.warn(`No se encontró la vista: ${idVista}`);
-    return;
-  }
-
-  vistas.forEach((vista) => {
-    vista.classList.remove("view--active");
-  });
-
-  vistaDestino.classList.add("view--active");
-} */
-
-/* EVENTOS DE NAVEGACIÓN */
-
-/* document.addEventListener("click", function (event) {
-
-    const enlace = event.target.closest("a[href^='#']");
-
-    if (!enlace) return;
-
-    const idDestino = enlace.getAttribute("href").substring(1);
-    const elementoDestino = document.getElementById(idDestino);
-
-    if (!elementoDestino) return;
-
-    const vista = elementoDestino.closest(".view");
-
-    if (!vista) return;
-
-    event.preventDefault();
-
-    navegarVista(vista.id);
-
-}); */
-
 /* ############# EJECUCION ################ */
 
 document.addEventListener("DOMContentLoaded", inicializarSitio);
 
-/* ========================================
-   SCROLL REVEAL - SISTEMA REUTILIZABLE
-======================================== */
+/* SCROLL REVEAL - SISTEMA REUTILIZABL */
 
 function inicializarScrollReveal() {
   const elementos = document.querySelectorAll(".reveal, .reveal-image");

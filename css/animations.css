@@ -170,3 +170,45 @@
   opacity: 1;
   transform: scale(1);
 }
+/* ========================================
+   HERO - ENTRADA ESCALONADA
+======================================== */
+
+@keyframes heroContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Título */
+.hero__content > :nth-child(1) {
+  animation: heroContentEnter 0.8s ease both;
+  animation-delay: 0.2s;
+}
+
+/* Texto secundario */
+.hero__content > :nth-child(2) {
+  animation: heroContentEnter 0.8s ease both;
+  animation-delay: 0.5s;
+}
+
+/* Botón */
+.hero__content > :nth-child(3) {
+  animation: heroContentEnter 0.8s ease both;
+  animation-delay: 0.8s;
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .hero__content > * {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
