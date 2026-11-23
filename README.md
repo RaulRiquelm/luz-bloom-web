@@ -4,81 +4,132 @@ Sitio web de un emprendimiento artesanal dedicado a la elaboración de velas, ja
 
 ## Descripción del proyecto
 
-Este proyecto consiste en desarrollar la estructura inicial del sitio web de Luz & Bloom como parte de la primera evaluación de la asignatura Diseño Web de IPLACEX.
+Este proyecto consiste en el desarrollo de un sitio web para Luz & Bloom, como parte de las evaluaciones de la asignatura Diseño Web de IPLACEX.
 
-El sitio busca presentar el emprendimiento, sus productos y la información relevante de la marca mediante una estructura clara y organizada.
+El sitio busca presentar el emprendimiento, sus productos, materias primas e información de contacto mediante una experiencia de navegación clara, organizada y adaptable a distintos dispositivos.
 
 ## Objetivo
 
-Construir una página web utilizando HTML5, aplicando etiquetas semánticas, enlaces, imágenes y una organización adecuada de los archivos del proyecto.
+Desarrollar un sitio web utilizando HTML5, CSS3 y JavaScript, aplicando buenas prácticas de organización, diseño, accesibilidad y programación, junto con herramientas de control de versiones para facilitar el trabajo colaborativo.
 
 ## Contenido del sitio
 
-- **Header:** logotipo y navegación del sitio.
-- **Main:** presentación del emprendimiento, información de la marca y productos.
-- **Footer:** materias primas naturales, información de contacto y recursos gráficos de redes sociales.
+El sitio se organiza en tres secciones principales:
+
+- **Header:** logotipo, navegación principal y menú responsive con botón hamburguesa para dispositivos móviles.
+- **Main:** presentación del emprendimiento, información de la marca, misión, visión, ingredientes y catálogo de productos.
+- **Footer:** información corporativa, materias primas naturales, contacto y acceso a WhatsApp.
+
+## Funcionalidades implementadas
+
+- Carga modular de componentes HTML mediante JavaScript.
+- Navegación entre las distintas secciones del sitio.
+- Menú hamburguesa responsive para dispositivos móviles.
+- Adaptación del diseño a diferentes tamaños de pantalla.
+- Animaciones de aparición de elementos mediante Scroll Reveal.
+- Efectos de interacción y transiciones visuales.
+- Validación personalizada del formulario de contacto.
+- Generación de mensajes personalizados para contactar mediante WhatsApp.
+- Consideraciones de accesibilidad y preferencias de movimiento reducido (`prefers-reduced-motion`).
 
 ## Tecnologías utilizadas
 
-- HTML5
-- Git y GitHub para el control de versiones y el trabajo colaborativo.
+- **HTML5:** estructura y organización semántica del contenido.
+- **CSS3:** estilos, diseño responsive, animaciones y efectos visuales.
+- **JavaScript:** carga de componentes, navegación, interacciones y validación de formularios.
+- **Git:** control de versiones.
+- **GitHub:** almacenamiento del repositorio y trabajo colaborativo.
+- **Visual Studio Code:** entorno de desarrollo.
 
-Esta primera etapa se desarrolla sin CSS ni JavaScript, de acuerdo con las instrucciones de la evaluación.
+## Identidad visual
+
+El diseño utiliza una paleta de colores inspirada en elementos naturales, manteniendo una estética cálida y coherente con la identidad del emprendimiento.
+
+| Color    | Código    |
+| -------- | --------- |
+| Crema    | `#f7efe4` |
+| Arena    | `#e8d9c3` |
+| Caramelo | `#c08a4b` |
+| Marrón   | `#7a4b2e` |
+| Cacao    | `#4a2c1a` |
+| Salvia   | `#6b7345` |
+
+Se utilizan las tipografías Lato y Playfair Display para combinar legibilidad y una apariencia elegante.
 
 ## Estructura del proyecto
 
-El proyecto se organiza en archivos HTML y carpetas para mantener separado el contenido de la página, los componentes y los recursos gráficos.
+El proyecto utiliza una organización modular, separando los componentes HTML, las hojas de estilo, los scripts y los recursos gráficos.
 
+```text
 luz-bloom-web/
 │
 ├── assets/
-│ └── img/
-│ ├── webp/
-│ │ ├── banner-principal.webp
-│ │ ├── ceras-aromaticas-colores.webp
-│ │ ├── ceras-aromaticas.webp
-│ │ ├── jabon-lavanda.webp
-│ │ ├── jabones-artesanales.webp
-│ │ ├── jabones-rosas-clavos.webp
-│ │ ├── logo-luz-bloom.webp
-│ │ ├── sales-artesanales.webp
-│ │ ├── sales-botanicas-flores.webp
-│ │ ├── sales-botanicas-luz-dorada.webp
-│ │ ├── vela-floral.webp
-│ │ ├── vela-naranja-canela.webp
-│ │ └── vela-rosa-lavanda.webp
-│ │
-│ ├── icono-facebook.png
-│ ├── icono-instagram.png
-│ └── icono-whatsapp.png
+│   └── img/
+│       └── webp/
+│           ├── banner-principal.webp
+│           ├── logo-luz-bloom.webp
+│           └── imágenes de productos
+│
+├── components/
+│   ├── header.html
+│   ├── main.html
+│   └── footer.html
+│
+├── css/
+│   ├── base.css
+│   ├── header.css
+│   ├── main.css
+│   ├── footer.css
+│   └── animations.css
+│
+├── js/
+│   └── main.js
 │
 ├── index.html
 ├── PLANIFICACION.md
+├── PLANIFICACION-EVALUACION-2.md
+├── PLANIFICACION-EVALUACION-3.md
 └── README.md
+```
 
 ### Descripción de los archivos y carpetas
 
-- **`index.html`:** contiene la estructura principal del sitio web.
-- **`assets/img/`:** almacena las imágenes utilizadas en la presentación del emprendimiento, los productos y el footer, además de los iconos de redes sociales.
+- **`index.html`:** contiene la estructura principal y los contenedores donde se cargan los componentes.
+- **`components/`:** almacena las secciones HTML independientes del sitio.
+- **`css/`:** contiene los estilos generales y específicos de cada sección, además de las animaciones.
+- **`js/main.js`:** administra la carga de componentes, navegación, animaciones y validación del formulario.
+- **`assets/img/`:** almacena las imágenes y recursos gráficos utilizados en el sitio.
 - **`PLANIFICACION.md`:** documenta la organización y planificación del trabajo del equipo.
-- **`README.md`:** presenta el proyecto, sus objetivos, tecnologías y organización general.
+- **`README.md`:** presenta la información general y técnica del proyecto.
 
 ## Trabajo colaborativo
 
-El equipo distribuyó el desarrollo en tres secciones principales:
+El equipo distribuyó inicialmente el desarrollo en tres secciones principales:
 
 - **Header:** Franco Pinto.
 - **Main:** Raúl Riquelme.
 - **Footer:** Constanza Angels.
 
-Se utilizaron ramas de Git para trabajar por separado y facilitar la integración de los cambios en la rama principal.
+Se utilizaron ramas de Git para trabajar de manera independiente, facilitando la revisión e integración de los cambios en la rama principal (`main`).
+
+El equipo utiliza GitHub para mantener el código actualizado y organizar las contribuciones de cada integrante.
 
 ## Cómo visualizar el proyecto
 
-1. Clonar el repositorio.
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/RaulRiquelm/luz-bloom-web.git
+   ```
+
 2. Abrir la carpeta del proyecto en Visual Studio Code.
-3. Abrir `index.html` en un navegador para visualizar la página.
+3. Ejecutar el proyecto mediante una extensión como **Live Server**.
+4. Abrir la dirección local proporcionada por Live Server en el navegador.
+
+Se recomienda utilizar un servidor local debido a que los componentes HTML se cargan dinámicamente mediante JavaScript.
 
 ## Estado del proyecto
 
-Primera etapa de desarrollo: estructura HTML y organización de recursos. Los estilos y las funcionalidades adicionales se incorporarán en etapas posteriores, según las instrucciones de la asignatura.
+Proyecto en desarrollo, con estructura HTML modular, estilos CSS, diseño responsive y funcionalidades JavaScript implementadas.
+
+Se continúa trabajando en mejoras visuales, accesibilidad, pruebas de funcionamiento y ajustes generales para mantener una experiencia de navegación coherente en todos los dispositivos.
