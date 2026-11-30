@@ -12,7 +12,7 @@ async function cargarComponente(selector, archivo) {
     const respuesta = await fetch(archivo);
 
     if (!respuesta.ok) {
-      throw new error(`Error al cargar ${archivo}`);
+      throw new Error(`Error al cargar ${archivo}`);
     }
 
     const contenido = await respuesta.text();
